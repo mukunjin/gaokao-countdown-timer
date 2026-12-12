@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>2029高考倒计时</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+    background: #fff;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: "SF Mono", Consolas, monospace;
+    padding: 0 4vw;
+    padding-left: max(4vw, env(safe-area-inset-left));
+    padding-right: max(4vw, env(safe-area-inset-right));
+    overflow-x: hidden;
+}
+.label {
+    font-size: clamp(0.85rem, 3vw, 1.1rem);
+    color: #000;
+    letter-spacing: 0.05em;
+    margin-bottom: 1.2rem;
+    text-align: center;
+    max-width: 100%;
+}
+.timer {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    flex-wrap: nowrap;
+    color: #000;
+    font-variant-numeric: tabular-nums;
+    max-width: 100%;
+}
+.number {
+    font-size: clamp(2rem, 10vw, 5.5rem);
+    font-weight: 600;
+    line-height: 1;
+    min-width: 1.1em;
+    text-align: center;
+    color: #000;
+}
+.unit {
+    font-size: clamp(0.8rem, 3vw, 1.3rem);
+    font-weight: 400;
+    color: #000;
+    margin: 0 0.2rem 0 0.05rem;
+}
+.sep {
+    font-size: clamp(1.4rem, 5vw, 3rem);
+    color: #000;
+    font-weight: 300;
+    padding: 0 0.05rem;
+}
+
+/* 极窄屏（如 320px 以下）再收一档 */
+@media (max-width: 340px) {
+    .number { font-size: clamp(1.6rem, 9vw, 3rem); min-width: 1em; }
+    .unit   { font-size: 0.7rem; margin: 0 0.1rem 0 0; }
+    .sep    { font-size: 1.2rem; padding: 0; }
+    .label  { font-size: 0.8rem; }
+}
+</style>
+</head>
+<body>
+<div class="label">距离2029年高考结束还有</div>
+<div class="timer">
+    <span class="number" id="d">000</span><span class="unit">天</span>
+    <span class="sep">:</span>
+    <span class="number" id="h">00</span><span class="unit">时</span>
+    <span class="sep">:</span>
+    <span class="number" id="m">00</span><span class="unit">分</span>
+    <span class="sep">:</span>
+    <span class="number" id="s">00</span><span class="unit">秒</span>
+</div>
+<script>
+(function () {
+    var target = new Date('2029-06-10T00:00:00+08:00').getTime();
+    var dEl = document.getElementById('d');
+    var hEl = document.getElementById('h');
+    var mEl = document.getElementById('m');
+    var sEl = document.getElementById('s');
+    var timerId = null;
+
+    function pad(n, len) {
+        var s = String(n);
+        while (s.length < len) s = '0' + s;
+        return s;
+    }
+
+    function tick() {
+        var diff = target - Date.now();
+        if (diff <= 0) {
+            dEl.textContent = '000';
+            hEl.textContent = '00';
+            mEl.textContent = '00';
+            sEl.textContent = '00';
+            if (timerId) { clearInterval(timerId); timerId = null; }
+            return;
+        }
+        var t = Math.floor(diff / 1000);
+        dEl.textContent = pad(Math.floor(t / 86400), 3);
+        hEl.textContent = pad(Math.floor(t % 86400 / 3600), 2);
+        mEl.textContent = pad(Math.floor(t % 3600 / 60), 2);
+        sEl.textContent = pad(t % 60, 2);
+    }
+
+    tick();
+    timerId = setInterval(tick, 1000);
+})();
+</script>
+</body>
+</html>
