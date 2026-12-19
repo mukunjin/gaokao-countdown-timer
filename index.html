@@ -172,13 +172,12 @@ main {
         }
         const t = Math.floor(diff / 1000);
         const days = pad(Math.floor(t / 86400), 3);
-        if (days !== dEl.textContent) {
-            dEl.textContent = days;
-            fit();
-        }
+        const dayChanged = days !== dEl.textContent;
+        if (dayChanged) dEl.textContent = days;
         hEl.textContent = pad(Math.floor(t % 86400 / 3600), 2);
         mEl.textContent = pad(Math.floor(t % 3600 / 60), 2);
         sEl.textContent = pad(t % 60, 2);
+        if (dayChanged) fit();
         schedule();
     }
 
