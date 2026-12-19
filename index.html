@@ -56,18 +56,18 @@ body {
 .unit {
     font-size: calc(clamp(0.8rem, 3vw, 1.3rem) * var(--fit));
     color: #000;
-    margin: 0 0.2rem 0 0.05rem;
+    margin: 0 calc(0.2rem * var(--fit)) 0 calc(0.05rem * var(--fit));
 }
 .sep {
     font-size: calc(clamp(1.4rem, 5vw, 3rem) * var(--fit));
     color: #000;
-    padding: 0 0.05rem;
+    padding: 0 calc(0.05rem * var(--fit));
 }
 
 /* 极窄屏（如 320px 以下）再收一档 */
 @media (max-width: 340px) {
     .number { font-size: calc(clamp(1.6rem, 9vw, 3rem) * var(--fit)); min-width: 1em; }
-    .unit   { font-size: calc(0.7rem * var(--fit)); margin: 0 0.1rem 0 0; }
+    .unit   { font-size: calc(0.7rem * var(--fit)); margin: 0 calc(0.1rem * var(--fit)) 0 0; }
     .sep    { font-size: calc(1.2rem * var(--fit)); padding: 0; }
     .label  { font-size: 0.8rem; }
 }
