@@ -19,6 +19,8 @@ body {
     align-items: center;
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
     padding: 0 4vw;
+    padding-top: max(0px, env(safe-area-inset-top));
+    padding-bottom: max(0px, env(safe-area-inset-bottom));
     padding-left: max(4vw, env(safe-area-inset-left));
     padding-right: max(4vw, env(safe-area-inset-right));
     overflow-x: hidden;
