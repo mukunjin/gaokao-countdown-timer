@@ -57,15 +57,19 @@ main {
 .timer {
     --fit: 1;
     display: flex;
-    align-items: baseline;
     justify-content: center;
-    flex-wrap: nowrap;
+    width: 100%;
     color: #000;
     font-variant-numeric: tabular-nums;
-    max-width: 100%;
 }
 .timer[hidden] { display: none; }
-.timer > * { flex: none; }
+.timer-row {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: nowrap;
+    flex: none;
+}
+.timer-row > * { flex: none; }
 .number {
     font-size: calc(clamp(2rem, 10vw, 5.5rem) * var(--fit));
     font-weight: 700;
@@ -98,6 +102,7 @@ main {
 <main>
 <h1 class="label" id="label">Time left until the 2029 Gaokao ends</h1>
 <div class="timer" id="timer" role="timer" aria-labelledby="label" aria-live="off">
+  <div class="timer-row" id="row">
     <span class="number" id="d">---</span><span class="unit">days</span>
     <span class="sep" aria-hidden="true">:</span>
     <span class="number" id="h">--</span><span class="unit"><span aria-hidden="true">hrs</span><span class="sr-only">hours</span></span>
@@ -105,6 +110,7 @@ main {
     <span class="number" id="m">--</span><span class="unit"><span aria-hidden="true">min</span><span class="sr-only">minutes</span></span>
     <span class="sep" aria-hidden="true">:</span>
     <span class="number" id="s">--</span><span class="unit"><span aria-hidden="true">sec</span><span class="sr-only">seconds</span></span>
+  </div>
 </div>
 <p class="sr-only" id="status" role="status"></p>
 <noscript>
@@ -116,6 +122,7 @@ main {
     var target = new Date('2029-06-10T00:00:00+08:00').getTime();
     var labelEl = document.getElementById('label');
     var timerEl = document.getElementById('timer');
+    var rowEl = document.getElementById('row');
     var statusEl = document.getElementById('status');
     var dEl = document.getElementById('d');
     var hEl = document.getElementById('h');
@@ -134,7 +141,7 @@ main {
     var fitScale = 1;
     function fit() {
         var avail = timerEl.clientWidth;
-        var need = timerEl.scrollWidth;
+        var need = rowEl.getBoundingClientRect().width;
         if (!avail || !need) return;
         var target = need > avail
             ? fitScale * (avail - 1) / need
