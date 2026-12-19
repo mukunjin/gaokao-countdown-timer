@@ -25,8 +25,27 @@ body {
     padding-right: max(4vw, env(safe-area-inset-right));
     overflow-x: hidden;
 }
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
 .label {
     font-size: clamp(0.85rem, 3vw, 1.1rem);
+    font-weight: 400;
     color: #000;
     letter-spacing: 0.05em;
     margin-bottom: 1.2rem;
@@ -74,24 +93,28 @@ body {
 </style>
 </head>
 <body>
-<div class="label" id="label">Time left until the 2029 Gaokao ends</div>
-<div class="timer" id="timer">
+<main>
+<h1 class="label" id="label">Time left until the 2029 Gaokao ends</h1>
+<div class="timer" id="timer" role="timer" aria-labelledby="label" aria-live="off">
     <span class="number" id="d">---</span><span class="unit">days</span>
-    <span class="sep">:</span>
-    <span class="number" id="h">--</span><span class="unit">hrs</span>
-    <span class="sep">:</span>
-    <span class="number" id="m">--</span><span class="unit">min</span>
-    <span class="sep">:</span>
-    <span class="number" id="s">--</span><span class="unit">sec</span>
+    <span class="sep" aria-hidden="true">:</span>
+    <span class="number" id="h">--</span><span class="unit"><span aria-hidden="true">hrs</span><span class="sr-only">hours</span></span>
+    <span class="sep" aria-hidden="true">:</span>
+    <span class="number" id="m">--</span><span class="unit"><span aria-hidden="true">min</span><span class="sr-only">minutes</span></span>
+    <span class="sep" aria-hidden="true">:</span>
+    <span class="number" id="s">--</span><span class="unit"><span aria-hidden="true">sec</span><span class="sr-only">seconds</span></span>
 </div>
+<p class="sr-only" id="status" role="status"></p>
 <noscript>
 <p class="label">This countdown requires JavaScript to run.</p>
 </noscript>
+</main>
 <script>
 (function () {
     var target = new Date('2029-06-10T00:00:00+08:00').getTime();
     var labelEl = document.getElementById('label');
     var timerEl = document.getElementById('timer');
+    var statusEl = document.getElementById('status');
     var dEl = document.getElementById('d');
     var hEl = document.getElementById('h');
     var mEl = document.getElementById('m');
@@ -123,6 +146,7 @@ body {
     function showEnded() {
         ended = true;
         labelEl.textContent = 'The 2029 Gaokao has ended.';
+        statusEl.textContent = 'The 2029 Gaokao has ended.';
         timerEl.hidden = true;
         if (timerId) { clearTimeout(timerId); timerId = null; }
     }
