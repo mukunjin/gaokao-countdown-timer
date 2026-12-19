@@ -105,18 +105,19 @@ body {
         return s;
     }
 
-    // 天数超过三位等场景下自动等比缩小，避免溢出被裁切；仅在内容或视口变化时调用
+    // 所有随 --fit 缩放的尺寸都与 scale 线性相关，一次测量即可算出目标比例，无需读写交替
+    var fitScale = 1;
     function fit() {
-        var scale = 1;
-        var i, avail, need;
-        timerEl.style.setProperty('--fit', '1');
-        for (i = 0; i < 6; i++) {
-            avail = timerEl.clientWidth;
-            need = timerEl.scrollWidth;
-            if (need <= avail || avail === 0) break;
-            scale = Math.max(0.2, scale * avail / need);
-            timerEl.style.setProperty('--fit', String(scale));
-        }
+        var avail = timerEl.clientWidth;
+        var need = timerEl.scrollWidth;
+        if (!avail || !need) return;
+        var target = need > avail
+            ? fitScale * (avail - 1) / need
+            : fitScale * avail / need;
+        target = Math.min(1, Math.max(0.2, target));
+        if (Math.abs(target - fitScale) < 0.0005) return;
+        fitScale = target;
+        timerEl.style.setProperty('--fit', String(target));
     }
 
     function showEnded() {
@@ -161,8 +162,13 @@ body {
         if (!document.hidden) resync();
     });
     window.addEventListener('pageshow', resync);
+    var resizeRaf = 0;
     window.addEventListener('resize', function () {
-        if (!ended) fit();
+        if (ended || resizeRaf) return;
+        resizeRaf = requestAnimationFrame(function () {
+            resizeRaf = 0;
+            fit();
+        });
     });
 })();
 </script>
