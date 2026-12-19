@@ -103,7 +103,7 @@ body {
         return s;
     }
 
-    // 天数超过三位等场景下自动等比缩小，避免溢出被裁切
+    // 天数超过三位等场景下自动等比缩小，避免溢出被裁切；仅在内容或视口变化时调用
     function fit() {
         var scale = 1;
         var i, avail, need;
@@ -136,11 +136,14 @@ body {
             return;
         }
         var t = Math.floor(diff / 1000);
-        dEl.textContent = pad(Math.floor(t / 86400), 3);
+        var days = pad(Math.floor(t / 86400), 3);
+        if (days !== dEl.textContent) {
+            dEl.textContent = days;
+            fit();
+        }
         hEl.textContent = pad(Math.floor(t % 86400 / 3600), 2);
         mEl.textContent = pad(Math.floor(t % 3600 / 60), 2);
         sEl.textContent = pad(t % 60, 2);
-        fit();
         schedule();
     }
 
@@ -148,6 +151,7 @@ body {
         if (ended) return;
         if (timerId) { clearTimeout(timerId); timerId = null; }
         tick();
+        if (!ended) fit();
     }
 
     tick();
