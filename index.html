@@ -39,6 +39,7 @@ body {
     font-variant-numeric: tabular-nums;
     max-width: 100%;
 }
+.timer[hidden] { display: none; }
 .number {
     font-size: clamp(2rem, 10vw, 5.5rem);
     font-weight: 600;
@@ -70,8 +71,8 @@ body {
 </style>
 </head>
 <body>
-<div class="label">Time left until the 2029 Gaokao ends</div>
-<div class="timer">
+<div class="label" id="label">Time left until the 2029 Gaokao ends</div>
+<div class="timer" id="timer">
     <span class="number" id="d">000</span><span class="unit">days</span>
     <span class="sep">:</span>
     <span class="number" id="h">00</span><span class="unit">hrs</span>
@@ -83,11 +84,14 @@ body {
 <script>
 (function () {
     var target = new Date('2029-06-10T00:00:00+08:00').getTime();
+    var labelEl = document.getElementById('label');
+    var timerEl = document.getElementById('timer');
     var dEl = document.getElementById('d');
     var hEl = document.getElementById('h');
     var mEl = document.getElementById('m');
     var sEl = document.getElementById('s');
     var timerId = null;
+    var ended = false;
 
     function pad(n, len) {
         var s = String(n);
@@ -95,14 +99,17 @@ body {
         return s;
     }
 
+    function showEnded() {
+        ended = true;
+        labelEl.textContent = 'The 2029 Gaokao has ended.';
+        timerEl.hidden = true;
+        if (timerId) { clearInterval(timerId); timerId = null; }
+    }
+
     function tick() {
         var diff = target - Date.now();
         if (diff <= 0) {
-            dEl.textContent = '000';
-            hEl.textContent = '00';
-            mEl.textContent = '00';
-            sEl.textContent = '00';
-            if (timerId) { clearInterval(timerId); timerId = null; }
+            showEnded();
             return;
         }
         var t = Math.floor(diff / 1000);
