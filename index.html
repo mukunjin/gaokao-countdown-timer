@@ -103,7 +103,12 @@ body {
         ended = true;
         labelEl.textContent = 'The 2029 Gaokao has ended.';
         timerEl.hidden = true;
-        if (timerId) { clearInterval(timerId); timerId = null; }
+        if (timerId) { clearTimeout(timerId); timerId = null; }
+    }
+
+    function schedule() {
+        // 对齐到下一个整秒边界，避免刷新时刻漂移
+        timerId = setTimeout(tick, 1000 - (Date.now() % 1000) + 1);
     }
 
     function tick() {
@@ -117,10 +122,20 @@ body {
         hEl.textContent = pad(Math.floor(t % 86400 / 3600), 2);
         mEl.textContent = pad(Math.floor(t % 3600 / 60), 2);
         sEl.textContent = pad(t % 60, 2);
+        schedule();
+    }
+
+    function resync() {
+        if (ended) return;
+        if (timerId) { clearTimeout(timerId); timerId = null; }
+        tick();
     }
 
     tick();
-    timerId = setInterval(tick, 1000);
+    document.addEventListener('visibilitychange', function () {
+        if (!document.hidden) resync();
+    });
+    window.addEventListener('pageshow', resync);
 })();
 </script>
 </body>
