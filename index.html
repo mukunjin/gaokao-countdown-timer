@@ -31,6 +31,7 @@ body {
     max-width: 100%;
 }
 .timer {
+    --fit: 1;
     display: flex;
     align-items: baseline;
     justify-content: center;
@@ -40,8 +41,9 @@ body {
     max-width: 100%;
 }
 .timer[hidden] { display: none; }
+.timer > * { flex: none; }
 .number {
-    font-size: clamp(2rem, 10vw, 5.5rem);
+    font-size: calc(clamp(2rem, 10vw, 5.5rem) * var(--fit));
     font-weight: 600;
     line-height: 1;
     min-width: 1.1em;
@@ -49,13 +51,13 @@ body {
     color: #000;
 }
 .unit {
-    font-size: clamp(0.8rem, 3vw, 1.3rem);
+    font-size: calc(clamp(0.8rem, 3vw, 1.3rem) * var(--fit));
     font-weight: 400;
     color: #000;
     margin: 0 0.2rem 0 0.05rem;
 }
 .sep {
-    font-size: clamp(1.4rem, 5vw, 3rem);
+    font-size: calc(clamp(1.4rem, 5vw, 3rem) * var(--fit));
     color: #000;
     font-weight: 300;
     padding: 0 0.05rem;
@@ -63,9 +65,9 @@ body {
 
 /* 极窄屏（如 320px 以下）再收一档 */
 @media (max-width: 340px) {
-    .number { font-size: clamp(1.6rem, 9vw, 3rem); min-width: 1em; }
-    .unit   { font-size: 0.7rem; margin: 0 0.1rem 0 0; }
-    .sep    { font-size: 1.2rem; padding: 0; }
+    .number { font-size: calc(clamp(1.6rem, 9vw, 3rem) * var(--fit)); min-width: 1em; }
+    .unit   { font-size: calc(0.7rem * var(--fit)); margin: 0 0.1rem 0 0; }
+    .sep    { font-size: calc(1.2rem * var(--fit)); padding: 0; }
     .label  { font-size: 0.8rem; }
 }
 </style>
@@ -99,6 +101,20 @@ body {
         return s;
     }
 
+    // 天数超过三位等场景下自动等比缩小，避免溢出被裁切
+    function fit() {
+        var scale = 1;
+        var i, avail, need;
+        timerEl.style.setProperty('--fit', '1');
+        for (i = 0; i < 6; i++) {
+            avail = timerEl.clientWidth;
+            need = timerEl.scrollWidth;
+            if (need <= avail || avail === 0) break;
+            scale = Math.max(0.2, scale * avail / need);
+            timerEl.style.setProperty('--fit', String(scale));
+        }
+    }
+
     function showEnded() {
         ended = true;
         labelEl.textContent = 'The 2029 Gaokao has ended.';
@@ -122,6 +138,7 @@ body {
         hEl.textContent = pad(Math.floor(t % 86400 / 3600), 2);
         mEl.textContent = pad(Math.floor(t % 3600 / 60), 2);
         sEl.textContent = pad(t % 60, 2);
+        fit();
         schedule();
     }
 
@@ -136,6 +153,9 @@ body {
         if (!document.hidden) resync();
     });
     window.addEventListener('pageshow', resync);
+    window.addEventListener('resize', function () {
+        if (!ended) fit();
+    });
 })();
 </script>
 </body>
