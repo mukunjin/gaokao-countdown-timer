@@ -192,7 +192,9 @@ main {
     document.addEventListener('visibilitychange', function () {
         if (!document.hidden) resync();
     });
-    window.addEventListener('pageshow', resync);
+    window.addEventListener('pageshow', function (e) {
+        if (e.persisted) resync();
+    });
     var resizeRaf = 0;
     window.addEventListener('resize', function () {
         if (ended || resizeRaf) return;
