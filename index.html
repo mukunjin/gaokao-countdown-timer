@@ -123,6 +123,14 @@ main {
     const hEl = document.getElementById('h');
     const mEl = document.getElementById('m');
     const sEl = document.getElementById('s');
+
+    // fit() 专用参数
+    const MIN_FIT_SCALE = 0.2;    // 缩放下限：最多缩到原始字号的 20%，避免极端内容下趋近于 0
+    const MAX_FIT_SCALE = 1;      // 只做缩小兜底，正常情况下保持原始比例
+    const FIT_EPSILON = 0.0005;   // 比例变化小于 0.05% 视为无变化，避免无意义的样式写入
+    const FIT_MARGIN_PX = 1;      // 缩放时预留 1px 余量，防止亚像素取整后仍溢出 1px
+    const TICK_LEAD_MS = 1;       // 对齐到下一个整秒边界后多等 1ms，确保已越过边界再刷新
+
     let timerId = null;
     let ended = false;
     let fitScale = 1;
@@ -139,9 +147,9 @@ main {
         const avail = timerEl.clientWidth;
         const need = rowEl.getBoundingClientRect().width;
         if (!avail || !need) return;
-        let nextScale = fitScale * (avail - 1) / need;
-        nextScale = Math.min(1, Math.max(0.2, nextScale));
-        if (Math.abs(nextScale - fitScale) < 0.0005) return;
+        let nextScale = fitScale * (avail - FIT_MARGIN_PX) / need;
+        nextScale = Math.min(MAX_FIT_SCALE, Math.max(MIN_FIT_SCALE, nextScale));
+        if (Math.abs(nextScale - fitScale) < FIT_EPSILON) return;
         fitScale = nextScale;
         mainEl.style.setProperty('--fit', String(nextScale));
     }
@@ -155,8 +163,7 @@ main {
     }
 
     function schedule() {
-        // 对齐到下一个整秒边界，避免刷新时刻漂移
-        timerId = setTimeout(tick, 1000 - (Date.now() % 1000) + 1);
+        timerId = setTimeout(tick, 1000 - (Date.now() % 1000) + TICK_LEAD_MS);
     }
 
     function tick() {
