@@ -28,6 +28,7 @@ body {
     overflow-x: hidden;
 }
 main {
+    --timer-size: clamp(2rem, 10vw, 8.5rem);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -68,10 +69,11 @@ main {
     align-items: baseline;
     flex-wrap: nowrap;
     flex: none;
+    font-size: calc(var(--timer-size) * var(--fit));
 }
 .timer-row > * { flex: none; }
 .number {
-    font-size: calc(clamp(2rem, 10vw, 5.5rem) * var(--fit));
+    font-size: 1em;
     font-weight: 700;
     line-height: 1;
     min-width: 1.1em;
@@ -79,22 +81,14 @@ main {
     color: #000;
 }
 .unit {
-    font-size: calc(clamp(0.8rem, 3vw, 1.3rem) * var(--fit));
+    font-size: 0.3em;
     color: #000;
-    margin: 0 calc(0.2rem * var(--fit)) 0 calc(0.05rem * var(--fit));
+    margin: 0 0.12em 0 0.03em;
 }
 .sep {
-    font-size: calc(clamp(1.4rem, 5vw, 3rem) * var(--fit));
+    font-size: 0.55em;
     color: #000;
-    padding: 0 calc(0.05rem * var(--fit));
-}
-
-/* 极窄屏（如 320px 以下）再收一档 */
-@media (max-width: 340px) {
-    .number { font-size: calc(clamp(1.6rem, 9vw, 3rem) * var(--fit)); min-width: 1em; }
-    .unit   { font-size: calc(0.7rem * var(--fit)); margin: 0 calc(0.1rem * var(--fit)) 0 0; }
-    .sep    { font-size: calc(1.2rem * var(--fit)); padding: 0; }
-    .label  { font-size: 0.8rem; }
+    padding: 0 0.017em;
 }
 </style>
 </head>
