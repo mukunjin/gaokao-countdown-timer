@@ -52,7 +52,8 @@ main {
     font-weight: 400;
     color: #000;
     letter-spacing: 0.05em;
-    margin-bottom: 1.2rem;
+    /* 与计时器同比例：间距 = 0.2 × 根字号，并随 --fit 一起缩放 */
+    margin-bottom: calc(var(--timer-size) * var(--fit) * 0.2);
     text-align: center;
     max-width: 100%;
 }
