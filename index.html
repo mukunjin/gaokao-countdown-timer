@@ -163,7 +163,8 @@ main.ended #label {
     }
 
     function schedule(now) {
-        timerId = setTimeout(tick, 1000 - (now % 1000) + TICK_LEAD_MS);
+        const toNextSecond = (1000 - now % 1000) % 1000;
+        timerId = setTimeout(tick, toNextSecond + TICK_LEAD_MS);
     }
 
     function tick() {
