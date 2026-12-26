@@ -137,7 +137,6 @@ main.ended #label {
     let timerId = null;
     let ended = false;
     let fitScale = 1;
-    let resizeRaf = 0;
 
     function pad(n, len) {
         let s = String(n);
@@ -203,13 +202,7 @@ main.ended #label {
     window.addEventListener('pageshow', function (e) {
         if (e.persisted) resync();
     });
-    window.addEventListener('resize', function () {
-        if (ended || resizeRaf) return;
-        resizeRaf = requestAnimationFrame(function () {
-            resizeRaf = 0;
-            fit();
-        });
-    });
+    window.addEventListener('resize', fit);
 })();
 </script>
 </body>
