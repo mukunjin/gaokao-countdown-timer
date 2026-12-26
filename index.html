@@ -93,7 +93,7 @@ main {
 </head>
 <body>
 <main>
-<h1 class="label" id="label">Time left until the 2029 Gaokao ends</h1>
+<h1 class="label" id="label">Time left until the 2029 Gaokao begins</h1>
 <div class="timer" id="timer" role="timer" aria-labelledby="label" aria-live="off">
   <div class="timer-row" id="row">
     <span class="number" id="d">---</span><span class="unit">days</span>
@@ -112,7 +112,7 @@ main {
 </main>
 <script>
 (function () {
-    const target = new Date('2029-06-10T00:00:00+08:00').getTime();
+    const target = new Date('2029-06-07T09:00:00+08:00').getTime();
     const mainEl = document.querySelector('main');
     const labelEl = document.getElementById('label');
     const timerEl = document.getElementById('timer');
@@ -154,8 +154,8 @@ main {
 
     function showEnded() {
         ended = true;
-        labelEl.textContent = 'The 2029 Gaokao has ended.';
-        statusEl.textContent = 'The 2029 Gaokao has ended.';
+        labelEl.textContent = 'The 2029 Gaokao has begun.';
+        statusEl.textContent = 'The 2029 Gaokao has begun.';
         timerEl.hidden = true;
         if (timerId) { clearTimeout(timerId); timerId = null; }
     }
