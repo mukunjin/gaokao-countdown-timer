@@ -143,8 +143,9 @@ main.ended #label {
     // Single-pass measurement requires every timer dimension to scale linearly with --fit
     function fit() {
         const avail = timerEl.clientWidth;
+        if (!avail) return;
         const need = rowEl.getBoundingClientRect().width;
-        if (!avail || !need) return;
+        if (!need) return;
         let nextScale = fitScale * (avail - FIT_MARGIN_PX) / need;
         nextScale = Math.min(MAX_FIT_SCALE, Math.max(MIN_FIT_SCALE, nextScale));
         if (Math.abs(nextScale - fitScale) < FIT_EPSILON) return;
@@ -197,7 +198,7 @@ main.ended #label {
         if (e.persisted) resync();
     });
     window.addEventListener('resize', function () {
-        if (resizeRaf) return;
+        if (ended || resizeRaf) return;
         resizeRaf = requestAnimationFrame(function () {
             resizeRaf = 0;
             fit();
