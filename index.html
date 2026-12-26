@@ -133,6 +133,12 @@ main.ended #label {
 
     const pad = (n, len) => String(n).padStart(len, '0');
 
+    const setText = (el, text) => {
+        if (el.textContent === text) return false;
+        el.textContent = text;
+        return true;
+    };
+
     // Single-pass measurement requires every timer dimension to scale linearly with --fit
     function fit() {
         const avail = timerEl.clientWidth;
@@ -166,12 +172,10 @@ main.ended #label {
             return;
         }
         const t = Math.floor(diff / 1000);
-        const days = pad(Math.floor(t / 86400), 3);
-        const dayChanged = days !== dEl.textContent;
-        dEl.textContent = days;
-        hEl.textContent = pad(Math.floor(t % 86400 / 3600), 2);
-        mEl.textContent = pad(Math.floor(t % 3600 / 60), 2);
-        sEl.textContent = pad(t % 60, 2);
+        const dayChanged = setText(dEl, pad(Math.floor(t / 86400), 3));
+        setText(hEl, pad(Math.floor(t % 86400 / 3600), 2));
+        setText(mEl, pad(Math.floor(t % 3600 / 60), 2));
+        setText(sEl, pad(t % 60, 2));
         if (dayChanged) fit();
         schedule(now);
     }
