@@ -51,7 +51,6 @@ main {
     font-weight: 400;
     color: #000;
     letter-spacing: 0.05em;
-    /* 与计时器同比例：间距 = 0.2 × --timer-size（计时器字号），并随 --fit 一起缩放 */
     margin-bottom: calc(var(--timer-size) * var(--fit) * 0.2);
     text-align: center;
     max-width: 100%;
@@ -124,12 +123,11 @@ main {
     const mEl = document.getElementById('m');
     const sEl = document.getElementById('s');
 
-    // fit() 专用参数
-    const MIN_FIT_SCALE = 0.2;    // 缩放下限：最多缩到原始字号的 20%，避免极端内容下趋近于 0
-    const MAX_FIT_SCALE = 1;      // 只做缩小兜底，正常情况下保持原始比例
-    const FIT_EPSILON = 0.0005;   // 比例变化小于 0.05% 视为无变化，避免无意义的样式写入
-    const FIT_MARGIN_PX = 1;      // 缩放时预留 1px 余量，防止亚像素取整后仍溢出 1px
-    const TICK_LEAD_MS = 1;       // 对齐到下一个整秒边界后多等 1ms，确保已越过边界再刷新
+    const MIN_FIT_SCALE = 0.2;
+    const MAX_FIT_SCALE = 1;
+    const FIT_EPSILON = 0.0005;
+    const FIT_MARGIN_PX = 1; // Reserve 1px to prevent overflow from subpixel rounding
+    const TICK_LEAD_MS = 1; // Tick 1ms after the second boundary to avoid showing the previous second
 
     let timerId = null;
     let ended = false;
@@ -142,7 +140,7 @@ main {
         return s;
     }
 
-    // 所有随 --fit 缩放的尺寸都与 scale 线性相关，测量一次即可算出目标比例（含 1px 余量）
+    // Single-pass measurement requires every timer dimension to scale linearly with --fit
     function fit() {
         const avail = timerEl.clientWidth;
         const need = rowEl.getBoundingClientRect().width;
@@ -187,7 +185,7 @@ main {
         if (ended) return;
         if (timerId) { clearTimeout(timerId); timerId = null; }
         tick();
-        // 后台切回时天数可能未变，tick() 不会调用 fit()；但期间视口/方向可能已改变，这里必须补一次
+        // tick() skips fit() when the day is unchanged, but the viewport may have changed while hidden
         if (!ended) fit();
     }
 
