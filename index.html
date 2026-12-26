@@ -130,6 +130,7 @@ main.ended #label {
     let timerId = null;
     let ended = false;
     let fitScale = 1;
+    let resizeRaf = 0;
 
     const pad = (n, len) => String(n).padStart(len, '0');
 
@@ -195,7 +196,13 @@ main.ended #label {
     window.addEventListener('pageshow', function (e) {
         if (e.persisted) resync();
     });
-    window.addEventListener('resize', fit);
+    window.addEventListener('resize', function () {
+        if (resizeRaf) return;
+        resizeRaf = requestAnimationFrame(function () {
+            resizeRaf = 0;
+            fit();
+        });
+    });
 })();
 </script>
 </body>
