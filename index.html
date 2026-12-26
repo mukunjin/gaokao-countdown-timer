@@ -160,12 +160,13 @@ main {
         if (timerId) { clearTimeout(timerId); timerId = null; }
     }
 
-    function schedule() {
-        timerId = setTimeout(tick, 1000 - (Date.now() % 1000) + TICK_LEAD_MS);
+    function schedule(now) {
+        timerId = setTimeout(tick, 1000 - (now % 1000) + TICK_LEAD_MS);
     }
 
     function tick() {
-        const diff = target - Date.now();
+        const now = Date.now();
+        const diff = target - now;
         if (diff <= 0) {
             showEnded();
             return;
@@ -178,7 +179,7 @@ main {
         mEl.textContent = pad(Math.floor(t % 3600 / 60), 2);
         sEl.textContent = pad(t % 60, 2);
         if (dayChanged) fit();
-        schedule();
+        schedule(now);
     }
 
     function resync() {
