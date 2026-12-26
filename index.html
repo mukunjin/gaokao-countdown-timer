@@ -138,11 +138,7 @@ main.ended #label {
     let ended = false;
     let fitScale = 1;
 
-    function pad(n, len) {
-        let s = String(n);
-        while (s.length < len) s = '0' + s;
-        return s;
-    }
+    const pad = (n, len) => String(n).padStart(len, '0');
 
     // Single-pass measurement requires every timer dimension to scale linearly with --fit
     function fit() {
